@@ -319,8 +319,9 @@ int is_stop(unsigned char *seq, int n, struct _training *tinf) {
   if(tinf->trans_table == 22 && is_t(seq, n) == 1 && is_c(seq, n+1) == 1 &&
      is_a(seq, n+2) == 1) return 1;
 
-  /* Code 23 */
-  if(tinf->trans_table == 23 && is_t(seq, n) == 1 && is_t(seq, n+1) == 1 &&
+  /* Code 23, and code 11 with TTA as a fourth stop (TTA_STOP_TABLE) */
+  if((tinf->trans_table == 23 || tinf->trans_table == TTA_STOP_TABLE) &&
+     is_t(seq, n) == 1 && is_t(seq, n+1) == 1 &&
      is_a(seq, n+2) == 1) return 1;
 
   return 0;

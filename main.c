@@ -26,7 +26,7 @@
 #include "dprog.h"
 #include "gene.h"
 
-#define VERSION "2.6.3"
+#define VERSION "2.6.3-tta1"
 #define DATE "February, 2016"
 
 #define MIN_SINGLE_GENOME 20000
@@ -154,9 +154,10 @@ int main(int argc, char *argv[]) {
     }
     else if(strcmp(argv[i], "-g") == 0 || strcmp(argv[i], "-G") == 0) {
       tinf.trans_table = atoi(argv[i+1]);
-      if(tinf.trans_table < 1 || tinf.trans_table > 25 || tinf.trans_table == 7
-         || tinf.trans_table == 8 || (tinf.trans_table >= 17 && tinf.trans_table
-         <= 20))
+      if(tinf.trans_table != TTA_STOP_TABLE && (tinf.trans_table < 1 ||
+         tinf.trans_table > 25 || tinf.trans_table == 7 ||
+         tinf.trans_table == 8 || (tinf.trans_table >= 17 &&
+         tinf.trans_table <= 20)))
         usage("Invalid translation table specified.");
       user_tt = tinf.trans_table;
       i++;
@@ -656,6 +657,8 @@ void help() {
   fprintf(stderr, "Default is gbk.\n");
   fprintf(stderr, "         -g:  Specify a translation table to use (default");
   fprintf(stderr, " 11).\n");
+  fprintf(stderr, "              111 = table 11 with TTA also read as a stop");
+  fprintf(stderr, " (not an NCBI table).\n");
   fprintf(stderr, "         -h:  Print help menu and exit.\n");
   fprintf(stderr, "         -i:  Specify FASTA/Genbank input file (default ");
   fprintf(stderr, "reads from stdin).\n");

@@ -25,6 +25,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Private table id, not an NCBI table: translation table 11 with TTA read as
+   a stop codon. Start codons (ATG, GTG, TTG) and every other codon are as in
+   table 11. NCBI table 23 also stops at TTA but does not allow TTG starts. */
+#define TTA_STOP_TABLE 111
+
 struct _training {
   double gc;                    /* GC Content */
   int trans_table;              /* 11 = Standard Microbial, NCBI Trans Table to
